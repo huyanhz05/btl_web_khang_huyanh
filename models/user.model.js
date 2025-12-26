@@ -1,23 +1,31 @@
 const db = require('../config/db');
 
 module.exports = {
-  findByEmail(email) {
-    return db.query('SELECT * FROM users WHERE email=?', [email]);
+  getAll() {
+    return db.execute(`
+      SELECT id, name, email, role, created_at
+      FROM users
+      ORDER BY id DESC
+    `);
   },
 
-  findById(id) {
-    return db.query('SELECT id, name, email, role FROM users WHERE id=?', [id]);
+  findByEmail(email) {
+    return db.execute(
+      'SELECT * FROM users WHERE email = ?',
+      [email]
+    );
   },
 
   create(data) {
-    return db.query(`
-      INSERT INTO users (name, email, password, role)
-      VALUES (?,?,?,?)
-    `, [
-      data.name,
-      data.email,
-      data.password,
-      data.role || 'customer'
-    ]);
+    return db.execute(
+      `INSERT INTO users (name, email, password, role)
+       VALUES (?,?,?,?)`,
+      [
+        data.name,
+        data.email,
+        data.password,
+        data.role || 'customer'
+      ]
+    );
   }
 };

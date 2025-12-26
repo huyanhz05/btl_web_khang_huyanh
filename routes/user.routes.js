@@ -1,9 +1,12 @@
 const express = require('express');
 const router = express.Router();
-const controller = require('../controllers/user.controller');
+const userController = require('../controllers/user.controller');
 
-router.get('/', controller.getAll);
-router.post('/', controller.create);
-router.post('/login', controller.login);
+// user
+router.get('/', userController.getAll);
+
+// auth gộp vào user
+router.post('/register', userController.register);
+router.post('/login', userController.login);
 
 module.exports = router;
